@@ -79,6 +79,12 @@ const projectImages = {
       "/assets/proyek/streetwear/streetwear-3.jpg"
     ]
   },
+  svargasanctuary: {
+    cover: "/assets/proyek/svargasanctuary/svargasanctuary-1.jpeg",
+    gallery: [
+      "/assets/proyek/svargasanctuary/svargasanctuary-1.jpeg"
+    ]
+  },
   luminara: {
     cover: "/assets/proyek/luminara/luminara-1.jpeg",
     gallery: [
@@ -199,7 +205,7 @@ export const projects = [
       "Designed a 3-state toggle per message: original → translated → original, with an in-memory cache to avoid repeated requests within a chat.",
       "Workaround for the WhatsApp Lexical Editor and using a ClipboardEvent paste to populate the message input field, since execCommand is blocked by the WhatsApp React editor."
     ],
-    stack: ["React 19", "Vite", "Tailwind", "CRXJS"],
+    stack: ["React", "Vite", "Tailwind", "CRXJS"],
     links: {
       github: "https://github.com/HamdanMarzuqi/whatsapp-web-translator",
       demo: null
@@ -261,14 +267,14 @@ export const projects = [
     galeri: projectImages.streetwear.gallery,
     nama: "StreetWear.co - E-Commerce Website",
     role: "AI & Fullstack Web Developer",
-    desk: "Deployed a premium streetwear e-commerce platform with a Cyber-Brutalist aesthetic, built with Next.js 15 App Router, React 19, and TypeScript. It features interactive 3D animations, a real-time shopping cart system, JWT authentication, and payment gateway integrations with Stripe and PayPal.",
+    desk: "Deployed a premium streetwear e-commerce platform with a Cyber-Brutalist aesthetic, built with Next.js 15 App Router, React, and TypeScript. It features interactive 3D animations, a real-time shopping cart system, JWT authentication, and payment gateway integrations with Stripe and PayPal.",
     impact: [
       "Building a streetwear e-commerce platform with Next.js 15 + TypeScript and React Server Components (RSC) architecture, including a product catalog, product detail pages, shopping cart, checkout flow, and user authentication (https://street-wear-co-web-9i8k.vercel.app/)",
       "Implemented an auto-saved shopping cart. Cart contents are retained even if the visitor closes their browser and returns later, without needing to log in.",
       "Developed a server-side multi-payment checkout flow (Stripe & PayPal) with server-side price recalculation to prevent price manipulation, combined with Zod input validation and React Hook Form on the checkout form.",
       "Designing a design system with Tailwind CSS (cyber-brutalist, dark mode), Framer Motion animations (3D tilt, glitch text), and Lenis smooth scrolling with a responsive UI."
     ],
-    stack: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Zustand"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zustand"],
     links: {
       github: "https://github.com/HamdanMarzuqi/StreetWear.co_web",
       demo: "https://street-wear-co-web-9i8k.vercel.app/"
@@ -284,11 +290,11 @@ export const projects = [
     role: "AI & Fullstack Web Developer",
     desk: "Freelance project: Deployed a React + Vite-based dental clinic profile website featuring multilingual support (ID/EN), an online booking system integrated with the WhatsApp API, and scroll animations implemented using the Intersection Observer API alone, without any additional libraries.",
     impact: [
-      "Built the Luminara Dental Clinic website using React 19 + Vite, implementing a component-based architecture with 12 modular sections (Hero, Treatments, Doctors, FAQ, etc.) (https://luminara-dental-clinic.vercel.app/)",
+      "Built the Luminara Dental Clinic website using React + Vite, implementing a component-based architecture with 12 modular sections (Hero, Treatments, Doctors, FAQ, etc.) (https://luminara-dental-clinic.vercel.app/)",
       "Implemented a multilingual system (Indonesian/English) using the React Context API and persistence via localStorage; all UI content switches languages in real time without a page reload.",
       "Built an online booking feature that generates automatically formatted messages and redirects users to the Admin’s WhatsApp via the Deep Link API, complete with validation for Indonesian phone number formats (08xxx/+62), client-side form validation, and protection against duplicate submissions."
     ],
-    stack: ["React 19", "Vite", "Tailwind CSS"],
+    stack: ["React", "Vite", "Tailwind CSS"],
     links: {
       github: "https://github.com/HamdanMarzuqi/Luminara-Dental-Clinic",
       demo: "https://luminara-dental-clinic.vercel.app/"
@@ -296,22 +302,22 @@ export const projects = [
     featured: false
   },
   {
-    id: "content-planner",
+    id: "svargasanctuary",
     group: "web",
-    gambar: projectImages.contentPlanner.cover,
-    galeri: projectImages.contentPlanner.gallery,
-    nama: "Content Generator Dashboard - Google Apps Script + Google Sheets Scheduling Tool",
-    role: "Web Developer & Google Workspace Integration",
-    desk: "Personal project: Pokémon Content Planner Dashboard, a social media content management web app with a retro pixel-art aesthetic, is built using Vanilla JS + Web Audio API, integrated directly into Google Sheets as a database via Google Apps Script, and runs as a web app or as an embedded modal within a spreadsheet.",
+    gambar: projectImages.svargasanctuary.cover,
+    galeri: projectImages.svargasanctuary.gallery,
+    nama: "Svarga Sanctuary Homestay Website",
+    role: "Fullstack Web Developer",
+    desk: "Personal project: Deployed a homestay profile website built with Next.js + TypeScript, featuring bilingual support (ID/EN via next-intl), a WhatsApp-integrated booking system, and scroll animations powered by Framer Motion.",
     impact: [
-      "Build a content management dashboard for 3+ social media platforms (Instagram, TikTok, YouTube, Threads, etc.) using Vanilla JS (use incognito mode if it fails: https://script.google.com/macros/s/AKfycbzYCvuOJYRNPDbBmewCUQTEAc_a4I3fSIWykxVLbhA_u9F7c7jRc7lJ0rRQkn250myX0A/exec)",
-      "Integrate Google Apps Script as a backend server for form submissions, which then detects the Apps Script environment (window.google.script.run) and automatically syncs data to Google Sheets as a database.",
-      "Design a retro pixel-art interface in the style of Pokémon games, with added sound effects for clicks, modal openings, and success chimes to combine gameplay and productivity, making it easy for users to manage their daily schedules."
+      "Built a multi-page website (Home, Rooms, Gallery, Booking, Blog, About, Contact) using Next.js 15 with React Server Components architecture (https://svargasanctuaryhomestayweb.vercel.app/en).",
+      "Implemented a bilingual system (Indonesian/English) using next-intl with a language toggle available in the navbar and footer, routing via URL prefix.",
+      "Built a booking form that calculates the estimated total price based on room type, check-in/out dates, and number of guests, then generates a formatted WhatsApp message with client-side validation and honeypot anti-bot protection."
     ],
-    stack: ["Vanilla.js", "HTML/CSS", "Google Apps Script", "Google Sheets"],
+    stack: ["React", "Next.js", "Tailwind CSS", "TypeScript", "Framer Motion"],
     links: {
-      github: "https://github.com/HamdanMarzuqi/Content-Planner-Dashboard-Social-Media-Scheduling-Tool-",
-      demo: "https://script.google.com/macros/s/AKfycbzYCvuOJYRNPDbBmewCUQTEAc_a4I3fSIWykxVLbhA_u9F7c7jRc7lJ0rRQkn250myX0A/exec"
+      github: "https://github.com/HamdanMarzuqi/svarga_sanctuary_web",
+      demo: "https://svargasanctuaryhomestayweb.vercel.app/en"
     },
     featured: false
   },
@@ -333,6 +339,26 @@ export const projects = [
     links: {
       github: "https://github.com/HamdanMarzuqi/AlexandreCar_Rent-_website",
       demo: "https://alexandre-car-rent-website.vercel.app/"
+    },
+    featured: false
+  },
+  {
+    id: "content-planner",
+    group: "web",
+    gambar: projectImages.contentPlanner.cover,
+    galeri: projectImages.contentPlanner.gallery,
+    nama: "Content Generator Dashboard - Google Apps Script + Google Sheets Scheduling Tool",
+    role: "Web Developer & Google Workspace Integration",
+    desk: "Personal project: Pokémon Content Planner Dashboard, a social media content management web app with a retro pixel-art aesthetic, is built using Vanilla JS + Web Audio API, integrated directly into Google Sheets as a database via Google Apps Script, and runs as a web app or as an embedded modal within a spreadsheet.",
+    impact: [
+      "Build a content management dashboard for 3+ social media platforms (Instagram, TikTok, YouTube, Threads, etc.) using Vanilla JS (use incognito mode if it fails: https://script.google.com/macros/s/AKfycbzYCvuOJYRNPDbBmewCUQTEAc_a4I3fSIWykxVLbhA_u9F7c7jRc7lJ0rRQkn250myX0A/exec)",
+      "Integrate Google Apps Script as a backend server for form submissions, which then detects the Apps Script environment (window.google.script.run) and automatically syncs data to Google Sheets as a database.",
+      "Design a retro pixel-art interface in the style of Pokémon games, with added sound effects for clicks, modal openings, and success chimes to combine gameplay and productivity, making it easy for users to manage their daily schedules."
+    ],
+    stack: ["Vanilla.js", "HTML/CSS", "Google Apps Script", "Google Sheets"],
+    links: {
+      github: "https://github.com/HamdanMarzuqi/Content-Planner-Dashboard-Social-Media-Scheduling-Tool-",
+      demo: "https://script.google.com/macros/s/AKfycbzYCvuOJYRNPDbBmewCUQTEAc_a4I3fSIWykxVLbhA_u9F7c7jRc7lJ0rRQkn250myX0A/exec"
     },
     featured: false
   },
