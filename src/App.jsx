@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useScrollReveal } from "./hooks/useScrollReveal.js";
 
 import { FiArrowDown, FiArrowUpRight, FiArrowUp, FiGithub, FiZap, FiCpu, FiServer, FiBox, FiMaximize2, FiImage, FiCode, FiExternalLink } from "react-icons/fi";
-import { SiReact, SiNodedotjs, SiTailwindcss, SiPython, SiJavascript, SiExpress, SiSqlite, SiGithub } from "react-icons/si";
+import { SiReact, SiNodedotjs, SiTailwindcss, SiPython, SiJavascript, SiExpress, SiSqlite, SiGithub, SiFastapi, SiQdrant } from "react-icons/si";
 import { projects, stack, aiSkills, experience } from "./data";
 import ProjectModal from "./components/ProjectModal.jsx";
 import HeroImage from "/assets/Hamdan_Red_Background.png";
@@ -28,9 +28,19 @@ const AntigravityIcon = ({ size = 20, className = "" }) => (
   </svg>
 );
 
+const RagasIcon = ({ size = 20, className = "" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+    <path d="M3 20a9 9 0 1 1 18 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    <path d="M12 20L16.5 9.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    <circle cx="12" cy="20" r="1.6" fill="currentColor" />
+    <path d="M6.5 20a5.5 5.5 0 0 1 1.3-3.5M17.5 20a5.5 5.5 0 0 0-1-3.2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeOpacity="0.6" />
+  </svg>
+);
+
 const stackIconMap = {
   SiJavascript, SiExpress, SiNodedotjs, SiReact,
   SiPython, SiTailwindcss, SiSqlite, SiGithub,
+  SiFastapi, SiQdrant, RagasIcon,
   AntigravityIcon, CursorIcon
 };
 
