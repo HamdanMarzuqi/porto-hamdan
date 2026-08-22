@@ -300,8 +300,8 @@ const App = () => {
               </div>
               <div className="mt-12 grid grid-cols-3 gap-6 max-w-md">
                 {[
-                  { num: "8+", label: t.hero.projectsFinished },
-                  { num: "3+", label: t.hero.providers },
+                  { num: "12+", label: t.hero.projectsFinished },
+                  { num: "5+", label: t.hero.providers },
                   { num: "90.9%", label: t.hero.thesis }
                 ].map((s) => (
                   <div key={s.label} className="border-l border-ink-800 pl-3">

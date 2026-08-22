@@ -460,7 +460,8 @@ export const stack = [
 
 export const aiSkills = [
   "Autonomous Agentic AI",
-  "Structured RAG",
+  "Hybrid RAG (BM25 + Semantic)",
+  "Retrieval Evaluation (RAGAS)",
   "Multi-LLM Orchestration",
   "AI Function Calling",
   "Human-in-the-Loop",
