@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useScrollReveal } from "./hooks/useScrollReveal.js";
 
-import { FiArrowDown, FiArrowUpRight, FiArrowUp, FiGithub, FiZap, FiCpu, FiServer, FiBox, FiMaximize2, FiImage, FiCode, FiExternalLink } from "react-icons/fi";
+import { FiArrowDown, FiArrowUpRight, FiArrowUp, FiGithub, FiZap, FiCpu, FiServer, FiBox, FiMaximize2, FiImage, FiCode, FiExternalLink, FiBriefcase } from "react-icons/fi";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiPython, SiJavascript, SiExpress, SiSqlite, SiGithub, SiFastapi, SiQdrant } from "react-icons/si";
 import { projects, stack, aiSkills, experience } from "./data";
 import ProjectModal from "./components/ProjectModal.jsx";
@@ -390,19 +390,35 @@ const App = () => {
 
               <div
                 ref={aboutExp.ref}
-                className={`pt-6 grid sm:grid-cols-2 gap-4 ${aboutExp.cls}`}
+                className={`pt-6 space-y-8 ${aboutExp.cls}`}
                 style={aboutExp.style}
               >
-                {experience.map((e, i) => (
-                  <div key={i} className="timeline-item py-1">
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-accent-500 mb-1">
-                      {e.period}
-                    </p>
-                    <p className="font-medium text-ink-100">{e.role}</p>
-                    <p className="text-sm text-ink-500 mb-1">{e.company}</p>
-                    <p className="text-xs text-ink-400 leading-relaxed">{e.description}</p>
-                  </div>
-                ))}
+                {[
+                  { key: "professional", label: t.about.expProfessional },
+                  { key: "organizational", label: t.about.expOrganizational }
+                ].map((grp) => {
+                  const items = experience.filter((e) => e.category === grp.key);
+                  if (items.length === 0) return null;
+                  return (
+                    <div key={grp.key}>
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-ink-500 mb-4 flex items-center gap-2">
+                        <FiBriefcase size={12} /> {grp.label}
+                      </p>
+                      <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
+                        {items.map((e, i) => (
+                          <div key={i} className="timeline-item py-1">
+                            <p className="font-mono text-[10px] uppercase tracking-widest text-accent-500 mb-1">
+                              {e.period}
+                            </p>
+                            <p className="font-medium text-ink-100">{e.role}</p>
+                            <p className="text-sm text-ink-500 mb-1">{e.company}</p>
+                            <p className="text-xs text-ink-400 leading-relaxed">{e.description}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

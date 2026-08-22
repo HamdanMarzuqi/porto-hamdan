@@ -475,27 +475,59 @@ export const aiSkills = [
 
 export const experience = [
   {
-    role: "Owner & Operator",
-    company: "Malika Kebab",
-    period: "2021 — Present",
-    description: "Operating an F&B business while building its digital systems. End-to-end ownership from inventory to online presence."
-  },
-  {
+    category: "professional",
     role: "Agentic AI Integration & Web Developer",
     company: "Self-Directed Portfolio",
     period: "2025 — Present",
-    description: "4 production-deployed systems: POS System Website with AI Chatbot Integration, agentic content bot, Structured RAG chatbot, Chrome extension. All shipped to real users."
+    description: "Designed and shipped 4 production systems to real users: a POS web app with AI function calling, an autonomous content agent with a human approval gate, and two RAG chatbots evaluated with RAGAS."
   },
   {
+    category: "professional",
+    role: "IT Support Intern",
+    company: "RS Muhammadiyah Lamongan",
+    period: "2024",
+    description: "Supported hospital IT operations, system support, and internal tooling — the site of my undergraduate thesis validation (90.9%)."
+  },
+  {
+    category: "professional",
+    role: "Founder & Operator",
+    company: "Malika Kebab",
+    period: "2021 — Present",
+    description: "Run an F&B business end-to-end while building its digital systems — inventory, operations, and online presence."
+  },
+  {
+    category: "professional",
     role: "MBKM Student Exchange",
     company: "Universitas Muhammadiyah Magelang",
     period: "2023",
-    description: "Cross-campus program, exposing to different engineering pedagogy and team dynamics."
+    description: "Selected for a cross-campus engineering exchange; adapted to new pedagogy and team dynamics."
   },
   {
-    role: "IT Intern",
-    company: "RS Muhammadiyah Lamongan",
-    period: "2024",
-    description: "Hospital IT operations, system support, and contributing to internal tooling. Site of my undergraduate thesis validation."
+    category: "organizational",
+    role: "Training & Development Staff",
+    company: "Melody of Aisyiyah Voice — UNISA Choir",
+    period: "Aug 2023 — Jan 2025",
+    description: "Organized practice schedules and curated song references; trained up to 40 members in vocal technique and score reading — winning gold medals and diplomas at national and international competitions."
+  },
+  {
+    category: "organizational",
+    role: "Sports & Events Staff (ASBO Division)",
+    company: "ITECH Student Association",
+    period: "Jun 2023 — Jan 2024",
+    description: "Organized badminton, soccer, and e-sports competitions across study programs to grow student participation and build organizational & collaboration skills."
+  },
+  {
+    category: "organizational",
+    role: "Head of Events Division",
+    company: "MATAF IT Program — ITECH Student Association",
+    period: "Sep 2022",
+    description: "Led 4 members to plan the IT orientation (MATAF): sourced speakers, drafted proposals & rundowns, and set participant rules to keep the event running smoothly."
+  },
+  {
+    category: "organizational",
+    role: "Chief Executive",
+    company: "Greenfoot Educational Game Workshop — ITECH",
+    period: "Jun 2022",
+    description: "Led a 14-member cross-divisional committee delivering a workshop that taught secondary students to build educational games in Greenfoot — coordinated speakers, logistics, and task delegation."
   }
 ];
