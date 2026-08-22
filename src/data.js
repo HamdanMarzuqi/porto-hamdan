@@ -61,6 +61,18 @@ const projectImages = {
       "/assets/proyek/sistem-pakar/sistem-pakar-9.jpg"
     ]
   },
+  hamdanMedika: {
+    cover: "/assets/proyek/hamdan-medika/hamdan-medika-1.jpg",
+    gallery: [
+      "/assets/proyek/hamdan-medika/hamdan-medika-1.jpg"
+    ]
+  },
+  ragUmkm: {
+    cover: "/assets/proyek/rag-umkm/rag-umkm-1.jpg",
+    gallery: [
+      "/assets/proyek/rag-umkm/rag-umkm-1.jpg"
+    ]
+  },
   hermesRouter: {
     cover: "/assets/proyek/Proyek6.jpeg",
     gallery: [
@@ -117,6 +129,54 @@ const projectImages = {
 };
 
 export const projects = [
+  {
+    id: "hamdan-medika",
+    group: "ai",
+    gambar: projectImages.hamdanMedika.cover,
+    galeri: [
+      ...projectImages.hamdanMedika.gallery
+    ],
+    nama: "Hamdan Medika — Hospital RAG Assistant",
+    role: "RAG Systems Engineer & AI Integration",
+    desk: "A hospital information assistant built on a Hybrid RAG + SQL architecture with a rule-based intent router that separates two kinds of knowledge — narrative documents (policies, BPJS, procedures) go to vector search, tabular data (doctor schedules, tariffs) goes to SQL — backed by a multi-provider LLM fallback and RAGAS evaluation.",
+    impact: [
+      "Architected a Hybrid RAG + SQL system with an intent router: tabular queries (schedules, tariffs) resolve via SQLite for exact answers in 1–3s, while narrative queries use semantic vector search — eliminating hallucination on structured data.",
+      "Engineered strict grounding with unanswerable handling — evaluated across a 50-question golden dataset in 4 categories, the model refuses and redirects to the hospital hotline when context lacks the answer, never fabricating schedules, tariffs, or doctor names.",
+      "Implemented heading-aware semantic chunking (PyMuPDF font-size detection) with metadata tagging (source, section, page), plus a hybrid retriever combining BM25 + semantic vectors via Reciprocal Rank Fusion.",
+      "Built a multi-provider LLM fallback chain (Opencode → Groq → Gemini → local router → HCNSEC) with per-call key checks, keeping the assistant online when any provider quota is exhausted.",
+      "Added N-turn conversation memory, JSONL observability logging (query, route, provider, latency, sources), and auto-ingest on deploy to a persistent Qdrant Cloud store — all on CPU-only embeddings (multilingual-e5-small, 384-dim), served via Streamlit + FastAPI."
+    ],
+    stack: ["Python", "RAG", "Qdrant", "SQLite", "RAGAS", "Groq", "Gemini", "Streamlit", "FastAPI"],
+    links: {
+      github: "https://github.com/HamdanMarzuqi/hamdan-medika-assistant",
+      demo: "https://hamdanmarzuqi-hamdan-medika-assistant-app-ygb6wp.streamlit.app/"
+    },
+    featured: true
+  },
+  {
+    id: "rag-umkm",
+    group: "ai",
+    gambar: projectImages.ragUmkm.cover,
+    galeri: [
+      ...projectImages.ragUmkm.gallery
+    ],
+    nama: "UMKM Regulation RAG — Retrieval Evaluation Study",
+    role: "RAG Engineer & Retrieval Evaluation",
+    desk: "A RAG system over 32 official Indonesian MSME (UMKM) regulation documents, featuring a rigorous head-to-head benchmark of 4 retrieval strategies on a manually verified golden dataset with RAGAS — quantifying the precision/latency trade-offs that most portfolio RAG projects never measure.",
+    impact: [
+      "Built a RAG pipeline over 32 official UMKM regulation documents → 771 indexed vectors, grounding every answer with source + page citations for verifiable legal responses.",
+      "Benchmarked 4 retrieval strategies with RAGAS on 29 verified questions — quantified real trade-offs: Hybrid (BM25 + RRF) was fastest at 18.2s with the best faithfulness (0.717), while LLM-reranking won context precision (+7.4 pts) at a +10s latency cost; found HyDE ineffective for factual queries.",
+      "Proved Hybrid retrieval cut latency 21% below the naive baseline (18.2s vs 23.0s) while holding equal context recall — because the in-memory BM25 index avoids an extra LLM call.",
+      "Added N-turn conversation memory (chat UI + session isolation) so users ask follow-ups without repeating context.",
+      "Designed a 5-tier LLM fallback chain with runtime secret loading, deployed to Streamlit Cloud with a persistent Qdrant Cloud store and a FastAPI service layer — CPU-only (multilingual-e5-small)."
+    ],
+    stack: ["Python", "RAG", "Qdrant", "RAGAS", "BM25", "HyDE", "Groq", "Streamlit", "FastAPI"],
+    links: {
+      github: "https://github.com/HamdanMarzuqi/rag-umkm-assistant",
+      demo: "https://hamdanmarzuqi-rag-umkm-assistant-app-abdc75.streamlit.app/"
+    },
+    featured: true
+  },
   {
     id: "malika-pos",
     group: "web",
