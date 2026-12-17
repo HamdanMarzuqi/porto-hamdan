@@ -14,9 +14,9 @@ const projectImages = {
     ]
   },
   hrThreads: {
-    cover: "/assets/proyek/proyek2.jpg",
+    cover: "/assets/proyek/proyek2.webp",
     gallery: [
-      "/assets/proyek/proyek2.jpg",
+      "/assets/proyek/proyek2.webp",
       "/assets/proyek/hr-threads/hr-threads-1.jpg",
       "/assets/proyek/hr-threads/hr-threads-2.jpg",
       "/assets/proyek/hr-threads/hr-threads-3.jpg",
@@ -25,9 +25,9 @@ const projectImages = {
     ]
   },
   dentalWa: {
-    cover: "/assets/proyek/proyek3.jpg",
+    cover: "/assets/proyek/proyek3.webp",
     gallery: [
-      "/assets/proyek/proyek3.jpg",
+      "/assets/proyek/proyek3.webp",
       "/assets/proyek/dental-wa/dental-wa-1.jpg",
       "/assets/proyek/dental-wa/dental-wa-2.jpg",
       "/assets/proyek/dental-wa/dental-wa-3.jpg"
@@ -77,18 +77,16 @@ const projectImages = {
     cover: "/assets/proyek/Proyek6.jpeg",
     gallery: [
       "/assets/proyek/Proyek6.jpeg",
-      "/assets/proyek/hermes-9router/hermes-9router-2.png",
-      "/assets/proyek/hermes-9router/hermes-9router-3.png",
-      "/assets/proyek/hermes-9router/hermes-9router-4.png",
-      "/assets/proyek/hermes-9router/hermes-9router-1.png"
+      "/assets/proyek/hermes-9router/hermes-9router-2.webp",
+      "/assets/proyek/hermes-9router/hermes-9router-3.webp",
+      "/assets/proyek/hermes-9router/hermes-9router-4.webp",
+      "/assets/proyek/hermes-9router/hermes-9router-1.webp"
     ]
   },
   streetwear: {
     cover: "/assets/proyek/streetwear/streetwear-1.jpeg",
     gallery: [
-      "/assets/proyek/streetwear/streetwear-1.jpeg",
-      "/assets/proyek/streetwear/streetwear-2.jpg",
-      "/assets/proyek/streetwear/streetwear-3.jpg"
+      "/assets/proyek/streetwear/streetwear-1.jpeg"
     ]
   },
   svargasanctuary: {
@@ -136,15 +134,15 @@ export const projects = [
     galeri: [
       ...projectImages.hamdanMedika.gallery
     ],
-    nama: "Hamdan Medika — Hospital RAG Assistant",
+    nama: "Hamdan Medika: Hospital RAG Assistant",
     role: "RAG Systems Engineer & AI Integration",
-    desk: "A hospital information assistant built on a Hybrid RAG + SQL architecture with a rule-based intent router that separates two kinds of knowledge — narrative documents (policies, BPJS, procedures) go to vector search, tabular data (doctor schedules, tariffs) goes to SQL — backed by a multi-provider LLM fallback and RAGAS evaluation.",
+    desk: "A hospital information assistant built on a Hybrid RAG + SQL architecture with a rule-based intent router that separates two kinds of knowledge (narrative documents like policies, BPJS, and procedures go to vector search, while tabular data like doctor schedules and tariffs goes to SQL), backed by a multi-provider LLM fallback and RAGAS evaluation.",
     impact: [
-      "Architected a Hybrid RAG + SQL system with an intent router: tabular queries (schedules, tariffs) resolve via SQLite for exact answers in 1–3s, while narrative queries use semantic vector search — eliminating hallucination on structured data.",
-      "Engineered strict grounding with unanswerable handling — evaluated across a 50-question golden dataset in 4 categories, the model refuses and redirects to the hospital hotline when context lacks the answer, never fabricating schedules, tariffs, or doctor names.",
+      "Architected a Hybrid RAG + SQL system with an intent router: tabular queries (schedules, tariffs) resolve via SQLite for exact answers in 1-3s, while narrative queries use semantic vector search to eliminate hallucination on structured data.",
+      "Engineered strict grounding with unanswerable handling. Evaluated across a 50-question golden dataset in 4 categories, the model refuses and redirects to the hospital hotline when context lacks the answer, never fabricating schedules, tariffs, or doctor names.",
       "Implemented heading-aware semantic chunking (PyMuPDF font-size detection) with metadata tagging (source, section, page), plus a hybrid retriever combining BM25 + semantic vectors via Reciprocal Rank Fusion.",
       "Built a multi-provider LLM fallback chain (Opencode → Groq → Gemini → local router → HCNSEC) with per-call key checks, keeping the assistant online when any provider quota is exhausted.",
-      "Added N-turn conversation memory, JSONL observability logging (query, route, provider, latency, sources), and auto-ingest on deploy to a persistent Qdrant Cloud store — all on CPU-only embeddings (multilingual-e5-small, 384-dim), served via Streamlit + FastAPI."
+      "Added N-turn conversation memory, JSONL observability logging (query, route, provider, latency, sources), and auto-ingest on deploy to a persistent Qdrant Cloud store, running on CPU-only embeddings (multilingual-e5-small, 384-dim) via Streamlit + FastAPI."
     ],
     stack: ["Python", "RAG", "Qdrant", "SQLite", "RAGAS", "Groq", "Gemini", "Streamlit", "FastAPI"],
     links: {
@@ -160,15 +158,15 @@ export const projects = [
     galeri: [
       ...projectImages.ragUmkm.gallery
     ],
-    nama: "UMKM Regulation RAG — Retrieval Evaluation Study",
+    nama: "UMKM Regulation RAG: Retrieval Evaluation Study",
     role: "RAG Engineer & Retrieval Evaluation",
-    desk: "A RAG system over 32 official Indonesian MSME (UMKM) regulation documents, featuring a rigorous head-to-head benchmark of 4 retrieval strategies on a manually verified golden dataset with RAGAS — quantifying the precision/latency trade-offs that most portfolio RAG projects never measure.",
+    desk: "A RAG system over 32 official Indonesian MSME (UMKM) regulation documents, featuring a head-to-head benchmark of 4 retrieval strategies on a manually verified golden dataset with RAGAS to quantify precision and latency trade-offs.",
     impact: [
       "Built a RAG pipeline over 32 official UMKM regulation documents → 771 indexed vectors, grounding every answer with source + page citations for verifiable legal responses.",
-      "Benchmarked 4 retrieval strategies with RAGAS on 29 verified questions — quantified real trade-offs: Hybrid (BM25 + RRF) was fastest at 18.2s with the best faithfulness (0.717), while LLM-reranking won context precision (+7.4 pts) at a +10s latency cost; found HyDE ineffective for factual queries.",
-      "Proved Hybrid retrieval cut latency 21% below the naive baseline (18.2s vs 23.0s) while holding equal context recall — because the in-memory BM25 index avoids an extra LLM call.",
+      "Benchmarked 4 retrieval strategies with RAGAS on 29 verified questions, quantifying real trade-offs: Hybrid (BM25 + RRF) was fastest at 18.2s with the best faithfulness (0.717), while LLM-reranking won context precision (+7.4 pts) at a +10s latency cost; found HyDE ineffective for factual queries.",
+      "Proved Hybrid retrieval cut latency 21% below the naive baseline (18.2s vs 23.0s) while holding equal context recall, because the in-memory BM25 index avoids an extra LLM call.",
       "Added N-turn conversation memory (chat UI + session isolation) so users ask follow-ups without repeating context.",
-      "Designed a 5-tier LLM fallback chain with runtime secret loading, deployed to Streamlit Cloud with a persistent Qdrant Cloud store and a FastAPI service layer — CPU-only (multilingual-e5-small)."
+      "Designed a 5-tier LLM fallback chain with runtime secret loading, deployed to Streamlit Cloud with a persistent Qdrant Cloud store and a FastAPI service layer on CPU-only embeddings (multilingual-e5-small)."
     ],
     stack: ["Python", "RAG", "Qdrant", "RAGAS", "BM25", "HyDE", "Groq", "Streamlit", "FastAPI"],
     links: {
@@ -210,7 +208,7 @@ export const projects = [
     ],
     nama: "HR Threads Agent",
     role: "Web Search-Augmented-Generation Architecture & AI Integration",
-    desk: "Building a Search-Augmented AI Agent for HR Content Using Telegram Approval Gate & the Meta Threads API",
+    desk: "Freelance client project: Search-Augmented AI Agent for automated daily HR content using a Telegram human approval gate and the Meta Threads API.",
     impact: [
       "Designed an end-to-end autonomous AI agent architecture to automate the scheduled creation and publication of HR content on Meta Threads. Generating content with 272 organic views (~8x the number of followers) on an account with only 34 followers.",
       "Implemented a dual-LLM pipeline (Claude & Gemini) with automatic fallback between providers and integration of the Tavily Search API for real-time news retrieval, ensuring content remains relevant to the latest HR news.",
@@ -240,7 +238,8 @@ export const projects = [
       "Built an end-to-end WhatsApp AI chatbot to automate dental clinic scheduling. Patients can check doctors’ schedules by name, day, or office hours in real time.",
       "Implemented a Structured RAG (Retrieval-Augmented Generation) architecture via Function Calling using Groq Llama 3.3 70B. The AI autonomously decides when to retrieve schedule data from Google Sheets, then augments the results into the prompt to generate accurate and natural responses.",
       "Designed a dual-layer parameter extraction pipeline. Combining rule-based NLP (keyword & temporal resolver) with AI JSON extraction to ensure queries to the data source remain accurate.",
-      "Performed iterative prompt engineering and systematic bug fixes to minimize hallucinated responses including deterministic JS overrides for AI extraction and constraint injection in system prompts."
+      "Performed iterative prompt engineering and systematic bug fixes to minimize hallucinated responses including deterministic JS overrides for AI extraction and constraint injection in system prompts.",
+      "Used LocalAuth for persistent WhatsApp sessions (no repeated QR scans) with fallback handling for unmatched schedules. Status: technically validated; not yet deployed in live clinic operations."
     ],
     stack: ["Node.js", "Groq AI", "Gemini", "whatsapp-web.js", "Sheets API"],
     links: {
@@ -287,7 +286,7 @@ export const projects = [
       "Implemented the Forward Chaining method and inference engine matches a patient’s symptoms with a rule base to generate a diagnosis along with a match percentage.",
       "Designed a multi-table relational database (symptoms, diseases, rule base, consultations) with 3 user roles (admin, doctor, patient).",
       "Built a flexible knowledge base where rules can be added or modified without coding.",
-      "System validity test: **90.9% agreement with doctors’ diagnoses** based on 22 patient medical record samples.",
+      "System validity test: 90.9% agreement with doctors’ diagnoses based on 22 patient medical record samples, published in Sinta 3 indexed journal JPTI (Dec 2025).",
       "Deployed to public hosting (sistempakarfc.eclipta.web.id)."
     ],
     stack: ["PHP", "MySQL", "Bootstrap 5"],
@@ -370,9 +369,9 @@ export const projects = [
     role: "Fullstack Web Developer",
     desk: "Personal project: Deployed a homestay profile website built with Next.js + TypeScript, featuring bilingual support (ID/EN via next-intl), a WhatsApp-integrated booking system, and scroll animations powered by Framer Motion.",
     impact: [
-      "Built a multi-page website (Home, Rooms, Gallery, Booking, Blog, About, Contact) using Next.js 15 with React Server Components architecture (https://svargasanctuaryhomestayweb.vercel.app/en).",
-      "Implemented a bilingual system (Indonesian/English) using next-intl with a language toggle available in the navbar and footer, routing via URL prefix.",
-      "Built a booking form that calculates the estimated total price based on room type, check-in/out dates, and number of guests, then generates a formatted WhatsApp message with client-side validation and honeypot anti-bot protection."
+      "Built a bilingual (ID/EN via next-intl) homestay website with 37 static pages, an asymmetric bento gallery with lightbox, and URL-prefix locale switching using Next.js 15 App Router.",
+      "Migrated all 18 external images to local assets and configured per-locale SEO (JSON-LD, XML sitemap, hreflang) alongside Content Security Policy (CSP) headers.",
+      "Built a booking form that calculates estimated total pricing from room type, check-in/out dates, and guest count, then generates a formatted WhatsApp message with client-side validation and honeypot anti-bot protection."
     ],
     stack: ["React", "Next.js", "Tailwind CSS", "TypeScript", "Framer Motion"],
     links: {
@@ -393,7 +392,7 @@ export const projects = [
       "Build a one-page car rental company profile using Next.js 16 App Router + TypeScript, including a fleet catalog, rental packages, how it works, booking, testimonials, and contact information.",
       "Designing an interactive booking widget that includes selection of rental type (daily/weekly/monthly), pickup and drop-off locations, pickup and drop-off dates, and status feedback after submission.",
       "Building the /api/contact API route with server-side validation via Zod to validate renter contact information (name, email, phone number) before processing, then storing it in the database (Supabase) once configured.",
-      "Design the user interface using Framer Motion for animations and the Tailwind CSS 4 design system—ensuring a responsive layout—and develop it with comprehensive documentation (PRD, architecture, schematics, security, design, and rules)."
+      "Design the user interface using Framer Motion for animations and the Tailwind CSS 4 design system to ensure a responsive layout, developed with comprehensive documentation (PRD, architecture, schematics, security, design, and rules)."
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Zod"],
     links: {
@@ -427,14 +426,14 @@ export const projects = [
     group: "ai",
     gambar: projectImages.awsAffiliate.cover,
     galeri: projectImages.awsAffiliate.gallery,
-    nama: "AWS Affiliate Threads Agent",
+    nama: "Amazon Affiliate Threads Agent",
     role: "Web Search-Augmented-Generation Architecture & AI Integration",
-    desk: "A Python-based autonomous AI agent that automatically generates Amazon affiliate copy (for the U.S. market) using the Google Gemini and Tavily APIs, publishes it to the Meta Threads API, and implements a human-in-the-loop review process via a Telegram bot",
+    desk: "A Python-based autonomous AI agent that generates and publishes U.S. Amazon affiliate copy to Meta Threads using Google Gemini and Tavily Search APIs, with a Telegram human-in-the-loop review gate.",
     impact: [
-      "Build an automated AI agent based on Python and a Telegram bot that generates Amazon affiliate marketing content on the Threads platform, from product research and draft writing by an AI model to automated publication on Threads via the Meta Graph API.",
-      "Design a human-in-the-loop workflow (human review gate), where AI-generated content drafts are sent to Telegram, reviewed and approved by an operator before being uploaded to Threads",
-      "Integrating automated market research with the Tavily Search API to track trending products, a database of 527 products across 9 niches (tech, home office, lifestyle, etc.), and an SQLite database to store the history of all content ever created.",
-      " Implementing compliance automation by automatically adding the #Ad tag (due to the U.S. market) to every Threads post and performing data searches via the Tavily API."
+      "Built an autonomous Python AI agent with a Telegram bot that researches trending products via Tavily Search API, drafts affiliate posts with multi-LLM orchestration (Gemini/Claude fallback), and publishes to Meta Threads via Graph API.",
+      "Designed a human-in-the-loop review gate via Telegram with operator approval, product catalog management, and scheduling directly from Telegram commands.",
+      "Implemented automated content-angle rotation over a 527-product database across 9 niches backed by SQLite history logging to prevent duplicate topics.",
+      "Automated FTC/Amazon compliance by appending required #Ad disclosures on every U.S.-market Threads post."
     ],
     stack: ["Python", "Telegram Bot API", "Meta Threads API", "Tavily", "LLM/ Gemini"],
     links: {
@@ -473,61 +472,136 @@ export const aiSkills = [
   "Chrome Extensions"
 ];
 
+export const education = [
+  {
+    degree: "B.Sc. Information Technology (S.Kom.)",
+    institution: "Universitas 'Aisyiyah Yogyakarta",
+    meta: "2021 - 2025 · GPA 3.56 / 4.00",
+    publication: {
+      label: "Sinta 3 Thesis Publication (JPTI, Dec 2025)",
+      url: "https://jpti.journals.id/index.php/jpti/article/view/1212"
+    }
+  },
+  {
+    degree: "MBKM Student Exchange",
+    institution: "Universitas Muhammadiyah Magelang",
+    meta: "Sep 2023 - Jan 2024 · Non-degree exchange"
+  }
+];
+
+const DRIVE_LINKS = {
+  certifications: "https://drive.google.com/drive/folders/1HI_DrSuhuI4zJpC9O7uTk4TQWCjsUMTX",
+  organizational: "https://drive.google.com/drive/folders/1EeIE6xvPvbk60dZ2xV6NWhOaVPVtX0ym",
+  work: "https://drive.google.com/drive/folders/1CVFxgx57K0TJ3VkayaHCjrtDi6Fcquy5"
+};
+
+export const certifications = [
+  {
+    title: "Sinta 3 Indexed Journal Publication",
+    issuer: "JPTI (Jurnal Pendidikan dan Teknologi Indonesia)",
+    period: "Dec 2025",
+    description: "Published undergraduate thesis on Forward Chaining heart-disease expert system validated at RS Muhammadiyah Lamongan.",
+    url: "https://jpti.journals.id/index.php/jpti/article/view/1212"
+  },
+  {
+    title: "AI Productivity & AI API Integration for Developers",
+    issuer: "Hacktiv8 (Online)",
+    period: "Jan - Feb 2026",
+    description: "Training on AI productivity, developer AI API integration, and workflow automation.",
+    url: DRIVE_LINKS.certifications
+  },
+  {
+    title: "IDCamp x Dicoding Live #5: AI Web Dev",
+    issuer: "Dicoding (Online)",
+    period: "Feb 2026",
+    description: "Hands-on AI web app development workshop using Lovable and Antigravity IDE.",
+    url: DRIVE_LINKS.certifications
+  },
+  {
+    title: "AI Mastery: From Search Algorithms to Advanced Strategies",
+    issuer: "Udemy (Online)",
+    period: "Jan 2025",
+    description: "Core AI concepts spanning search algorithms through advanced reasoning strategies.",
+    url: DRIVE_LINKS.certifications
+  },
+  {
+    title: "Gold Medal: Youth Choir & Folksong",
+    issuer: "Nusantara Interkultur Choir Folk Festival (NICFF), IKN",
+    period: "Sep 2025",
+    description: "Awarded Gold Medal in Youth Choir and Folksong categories at Penajam Paser Utara, IKN.",
+    url: DRIVE_LINKS.certifications
+  },
+  {
+    title: "Golden Diploma Level II: Mixed Choirs",
+    issuer: "Vietnam International Choir Competition (VICC), Vietnam",
+    period: "Apr 2023",
+    description: "Earned Golden Diploma Level II representing UNISA Choir in the Mixed Choirs category.",
+    url: DRIVE_LINKS.certifications
+  }
+];
+
 export const experience = [
   {
     category: "professional",
-    role: "Agentic AI Integration & Web Developer",
-    company: "Self-Directed Portfolio",
-    period: "2025 — Present",
-    description: "Designed and shipped 4 production systems to real users: a POS web app with AI function calling, an autonomous content agent with a human approval gate, and two RAG chatbots evaluated with RAGAS."
+    role: "Independent AI & Web Engineer",
+    company: "Freelance & Production Systems",
+    period: "2025 - Present",
+    description: "Shipped freelance client and independent systems end-to-end, including an automated HR Threads content agent, a bilingual dental clinic website, an F&B POS assistant, and evaluated RAG chatbots."
   },
   {
     category: "professional",
-    role: "IT Support Intern",
+    role: "Freelance Event Operations",
+    company: "Youwish Wedding Organizer",
+    period: "Jan 2024 - Present",
+    description: "Coordinate on-site wedding operations for up to 550 guests across multi-vendor teams (catering, decor, photo, MC, sound), prepare event cue cards and invitations, and supervise equipment loading.",
+    url: DRIVE_LINKS.work
+  },
+  {
+    category: "professional",
+    role: "Franchise Owner & Operator",
+    company: "Malika Kebab & Burger",
+    period: "Feb 2021 - Present",
+    description: "Operate an F&B franchise outlet end-to-end while building its custom POS web app, sales analytics dashboard, and AI cashier assistant.",
+    url: DRIVE_LINKS.work
+  },
+  {
+    category: "professional",
+    role: "Web Developer Intern",
     company: "RS Muhammadiyah Lamongan",
-    period: "2024",
-    description: "Supported hospital IT operations, system support, and internal tooling — the site of my undergraduate thesis validation (90.9%)."
-  },
-  {
-    category: "professional",
-    role: "Founder & Operator",
-    company: "Malika Kebab",
-    period: "2021 — Present",
-    description: "Run an F&B business end-to-end while building its digital systems — inventory, operations, and online presence."
-  },
-  {
-    category: "professional",
-    role: "MBKM Student Exchange",
-    company: "Universitas Muhammadiyah Magelang",
-    period: "2023",
-    description: "Selected for a cross-campus engineering exchange; adapted to new pedagogy and team dynamics."
+    period: "Mar - Jul 2024",
+    description: "Built a Forward Chaining web expert system (PHP, MySQL, Bootstrap 5) for early heart disease detection with 90.9% validity across 22 medical records, published in Sinta 3 journal JPTI.",
+    url: DRIVE_LINKS.work
   },
   {
     category: "organizational",
     role: "Training & Development Staff",
-    company: "Melody of Aisyiyah Voice — UNISA Choir",
-    period: "Aug 2023 — Jan 2025",
-    description: "Organized practice schedules and curated song references; trained up to 40 members in vocal technique and score reading — winning gold medals and diplomas at national and international competitions."
+    company: "Melody of Aisyiyah Voice (UNISA Choir)",
+    period: "Aug 2023 - Jan 2025",
+    description: "Organized practice schedules and trained up to 40 members in vocal technique and score reading, contributing to NICFF 2025 Gold Medal (IKN) and VICC 2023 Golden Diploma (Vietnam).",
+    url: DRIVE_LINKS.organizational
   },
   {
     category: "organizational",
     role: "Sports & Events Staff (ASBO Division)",
     company: "ITECH Student Association",
-    period: "Jun 2023 — Jan 2024",
-    description: "Organized badminton, soccer, and e-sports competitions across study programs to grow student participation and build organizational & collaboration skills."
+    period: "Jun 2023 - Jan 2024",
+    description: "Organized badminton, soccer, and e-sports competitions across study programs to grow student participation and build organizational & collaboration skills.",
+    url: DRIVE_LINKS.organizational
   },
   {
     category: "organizational",
     role: "Head of Events Division",
-    company: "MATAF IT Program — ITECH Student Association",
+    company: "MATAF IT Program (ITECH Student Association)",
     period: "Sep 2022",
-    description: "Led 4 members to plan the IT orientation (MATAF): sourced speakers, drafted proposals & rundowns, and set participant rules to keep the event running smoothly."
+    description: "Led 4 members to plan the IT orientation (MATAF): sourced speakers, drafted proposals & rundowns, and set participant rules to keep the event running smoothly.",
+    url: DRIVE_LINKS.organizational
   },
   {
     category: "organizational",
     role: "Chief Executive",
-    company: "Greenfoot Educational Game Workshop — ITECH",
+    company: "Greenfoot Educational Game Workshop (ITECH)",
     period: "Jun 2022",
-    description: "Led a 14-member cross-divisional committee delivering a workshop that taught secondary students to build educational games in Greenfoot — coordinated speakers, logistics, and task delegation."
+    description: "Led a 14-member cross-divisional committee delivering a workshop that taught secondary students to build educational games in Greenfoot, coordinating speakers, logistics, and task delegation.",
+    url: DRIVE_LINKS.organizational
   }
 ];

@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 
 /**
  * Reveal element when it enters the viewport.
- * Pure IntersectionObserver — no scroll listeners, no layout thrash.
+ * Pure IntersectionObserver: no scroll listeners, no layout thrash.
  *
  * USAGE:
  *   const reveal = useScrollReveal({ delay: 100 });
@@ -13,12 +13,16 @@ import { useEffect, useState, useCallback } from "react";
  * - visible: boolean for conditional logic
  * - cls: ready-made className string (transition + show/hide)
  */
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export const useScrollReveal = ({ animation = "fade-up", delay = 0, threshold = 0.15 } = {}) => {
   const [element, setElement] = useState(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(prefersReducedMotion);
   const ref = useCallback((node) => setElement(node), []);
 
   useEffect(() => {
+    if (visible) return;
     const el = element;
     if (!el) return;
 
@@ -33,7 +37,7 @@ export const useScrollReveal = ({ animation = "fade-up", delay = 0, threshold = 
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [element, threshold]);
+  }, [element, threshold, visible]);
 
   const variants = {
     "fade-up":    { init: "opacity-0 translate-y-8",  show: "opacity-100 translate-y-0" },
@@ -44,13 +48,13 @@ export const useScrollReveal = ({ animation = "fade-up", delay = 0, threshold = 
 
   const v = variants[animation] || variants["fade-up"];
 
-  // Compute the class string — consumers just do className={reveal.cls}
+  // Compute the class string so consumers just do className={reveal.cls}
   const cls = [
     "transition-all duration-700 ease-out",
     visible ? v.show : v.init,
   ].join(" ");
 
-  // Style with delay — only apply when visible to avoid stale transforms
+  // Style with delay, applied only when visible to avoid stale transforms
   const style = visible ? { transitionDelay: `${delay}ms` } : {};
 
   return { ref, visible, cls, style };
@@ -62,10 +66,11 @@ export const useScrollReveal = ({ animation = "fade-up", delay = 0, threshold = 
  */
 export const useStaggerReveal = (count, { animation = "fade-up", staggerMs = 80 } = {}) => {
   const [element, setElement] = useState(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(prefersReducedMotion);
   const ref = useCallback((node) => setElement(node), []);
 
   useEffect(() => {
+    if (visible) return;
     const el = element;
     if (!el) return;
     const observer = new IntersectionObserver(
@@ -79,7 +84,7 @@ export const useStaggerReveal = (count, { animation = "fade-up", staggerMs = 80 
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [element]);
+  }, [element, visible]);
 
   const variants = {
     "fade-up":    { init: "opacity-0 translate-y-8",  show: "opacity-100 translate-y-0" },

@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { useScrollReveal } from "./hooks/useScrollReveal.js";
 
-import { FiArrowDown, FiArrowUpRight, FiArrowUp, FiGithub, FiZap, FiCpu, FiServer, FiBox, FiMaximize2, FiImage, FiCode, FiExternalLink, FiBriefcase } from "react-icons/fi";
+import { FiArrowDown, FiArrowUpRight, FiArrowUp, FiGithub, FiZap, FiCpu, FiServer, FiBox, FiMaximize2, FiImage, FiCode, FiExternalLink, FiBriefcase, FiUsers, FiBookOpen, FiAward } from "react-icons/fi";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiPython, SiJavascript, SiExpress, SiSqlite, SiGithub, SiFastapi, SiQdrant } from "react-icons/si";
-import { projects, stack, aiSkills, experience } from "./data";
+import { projects, stack, aiSkills, experience, education, certifications } from "./data";
 import ProjectModal from "./components/ProjectModal.jsx";
-import HeroImage from "/assets/Hamdan_Red_Background.png";
+import HeroImage from "/assets/Hamdan_Red_Background.webp";
 import { useLanguage } from "./context/useLanguage.js";
 
 // Custom SVG Icons for Antigravity IDE & Cursor AI Editor
@@ -44,23 +44,35 @@ const stackIconMap = {
   AntigravityIcon, CursorIcon
 };
 
-const TYPED_WORDS = ["Web Developer", "Enthusiast in Agentic AI & Automation"];
+const TYPED_WORDS = ["Full-Stack Web Developer", "AI Integration & Agentic AI Engineer"];
 
 // ─── Typewriter Hook ───
 const useTypewriter = (words, speed = 80, pause = 1800) => {
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
   const [text, setText] = useState("");
   const [wordIdx, setWordIdx] = useState(0);
   const [charIdx, setCharIdx] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    const current = words[wordIdx];
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (e) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return undefined;
+    let pauseTimeout;
+    const current = words[wordIdx % words.length];
     const timeout = setTimeout(() => {
       if (!deleting) {
         const next = charIdx + 1;
         setText(current.slice(0, next));
         if (next === current.length) {
-          setTimeout(() => setDeleting(true), pause);
+          pauseTimeout = setTimeout(() => setDeleting(true), pause);
         } else {
           setCharIdx(next);
         }
@@ -76,10 +88,13 @@ const useTypewriter = (words, speed = 80, pause = 1800) => {
         }
       }
     }, deleting ? speed / 2 : speed);
-    return () => clearTimeout(timeout);
-  }, [charIdx, deleting, wordIdx, words, speed, pause]);
+    return () => {
+      clearTimeout(timeout);
+      clearTimeout(pauseTimeout);
+    };
+  }, [charIdx, deleting, wordIdx, words, speed, pause, reducedMotion]);
 
-  return text;
+  return reducedMotion ? words[0] : text;
 };
 
 // ─── Scroll To Top Hook ───
@@ -130,6 +145,13 @@ const ProjectCard = ({ project, index, onOpenModal, t }) => {
           loading="lazy"
           className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-500"
         />
+        {/* Featured Project Badge */}
+        {project.featured && (
+          <div className="absolute top-3 left-3 px-2 py-1 bg-accent-500/20 backdrop-blur-sm border border-accent-500/50 rounded font-mono text-[10px] uppercase tracking-wider text-accent-300">
+            {t.projects.featured}
+          </div>
+        )}
+
         {/* Gallery Image Count Badge */}
         <div className="absolute top-3 right-3 px-2 py-1 bg-ink-950/80 backdrop-blur-sm border border-ink-800 rounded font-mono text-[10px] text-ink-300 flex items-center gap-1 opacity-90 group-hover:opacity-100 group-hover:border-accent-500/50 transition-all">
           <FiImage size={12} className="text-accent-400" />
@@ -180,15 +202,16 @@ const ProjectCard = ({ project, index, onOpenModal, t }) => {
           </div>
         </div>
 
-        <p className="font-mono text-[10px] uppercase tracking-widest text-ink-500 mb-3">
+        <p className="font-mono text-[10px] uppercase tracking-widest text-ink-400 mb-3">
           {project.role}
         </p>
 
         <p className="text-xs md:text-sm text-ink-300 leading-relaxed mb-3 md:mb-4 line-clamp-3">{project.desk}</p>
 
         <button
+          type="button"
           onClick={() => onOpenModal(project)}
-          className="inline-flex items-center gap-1.5 text-[11px] md:text-xs font-mono uppercase tracking-wider text-accent-400 hover:text-accent-300 transition-colors mb-3 md:mb-5 w-fit"
+          className="inline-flex items-center gap-1.5 text-[11px] md:text-xs font-mono uppercase tracking-wider text-accent-400 hover:text-accent-300 transition-colors mb-3 md:mb-5 w-fit cursor-pointer"
           aria-label={`${t.projects.readMore} ${project.nama}`}
         >
           {t.projects.readMore}
@@ -213,10 +236,21 @@ const ProjectCard = ({ project, index, onOpenModal, t }) => {
 // ─── App ───
 const App = () => {
   const { language, t } = useLanguage();
-  const typed = useTypewriter(language === "id" ? ["Web Developer", "Penggemar Agentic AI & Otomasi"] : TYPED_WORDS);
+  const typed = useTypewriter(language === "id" ? ["Full-Stack Web Developer", "AI Integration & Agentic AI Engineer"] : TYPED_WORDS);
   const { show: showScrollTop, scrollToTop } = useScrollToTop();
   const [activeModalProject, setActiveModalProject] = useState(null);
   const [projectTab, setProjectTab] = useState("all");
+  const [experienceTab, setExperienceTab] = useState("professional");
+
+  const professionalExperience = experience.filter((e) => e.category === "professional");
+  const organizationalExperience = experience.filter((e) => e.category === "organizational");
+  const experienceTabs = [
+    { id: "professional", label: t.about.expProfessional, count: professionalExperience.length, icon: FiBriefcase },
+    { id: "organizational", label: t.about.expOrganizational, count: organizationalExperience.length, icon: FiUsers },
+    { id: "credentials", label: t.about.expCredentials, count: certifications.length, icon: FiAward },
+  ];
+  const visibleExperience =
+    experienceTab === "organizational" ? organizationalExperience : professionalExperience;
 
   const sortByDemo = (projectList) =>
     [...projectList].sort((a, b) => {
@@ -283,7 +317,7 @@ const App = () => {
               </h1>
 
               <div className="font-mono text-base sm:text-lg text-ink-300 mb-6 h-7">
-                <span className="text-ink-500">$</span>{" "}
+                <span className="text-ink-400">$</span>{" "}
                 <span className="text-accent-400">{typed}</span>
                 <span className="cursor-blink"></span>
               </div>
@@ -316,7 +350,7 @@ const App = () => {
                 ].map((s) => (
                   <div key={s.label} className="border-l border-ink-800 pl-3">
                     <div className="font-display text-2xl font-bold text-ink-50">{s.num}</div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-ink-500 mt-0.5">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-ink-400 mt-0.5">
                       {s.label}
                     </div>
                   </div>
@@ -351,10 +385,10 @@ const App = () => {
       <section id="tentang" className="py-24 md:py-32">
         <div className="container mx-auto max-w-7xl px-6 lg:px-8">
           <div ref={aboutSection.ref} className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
               <p className={`font-mono text-xs uppercase tracking-widest text-accent-400 mb-4 ${aboutSection.cls}`}
                 style={aboutSection.style}>
-                <span className="text-ink-500">02</span> — {t.about.label}
+                <span className="text-ink-400">02</span> / {t.about.label}
               </p>
               <h2
                 ref={aboutTitle.ref}
@@ -363,6 +397,33 @@ const App = () => {
               >
                 {t.about.title}
               </h2>
+
+              <div className={`mt-8 pt-6 border-t border-ink-800/80 space-y-4 ${aboutTitle.cls}`} style={aboutTitle.style}>
+                <h3 className="font-mono text-[10px] uppercase tracking-widest text-ink-400 flex items-center gap-2">
+                  <FiBookOpen size={12} className="text-accent-400" />
+                  <span>{t.about.educationLabel}</span>
+                </h3>
+                <div className="space-y-4">
+                  {education.map((edu) => (
+                    <div key={edu.degree} className="timeline-item py-0.5">
+                      <h4 className="text-sm font-medium text-ink-100 leading-snug">{edu.degree}</h4>
+                      <p className="text-xs text-ink-400 mt-0.5">{edu.institution}</p>
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-accent-400 mt-1">{edu.meta}</p>
+                      {edu.publication && (
+                        <a
+                          href={edu.publication.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 mt-1.5 font-mono text-[10px] text-ink-300 hover:text-accent-400 transition-colors underline decoration-ink-700 underline-offset-4 hover:decoration-accent-400"
+                        >
+                          <span>{edu.publication.label}</span>
+                          <FiArrowUpRight size={11} className="shrink-0" />
+                        </a>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="lg:col-span-8 space-y-5 text-ink-300 leading-relaxed">
@@ -390,35 +451,103 @@ const App = () => {
 
               <div
                 ref={aboutExp.ref}
-                className={`pt-6 space-y-8 ${aboutExp.cls}`}
+                className={`pt-6 space-y-6 ${aboutExp.cls}`}
                 style={aboutExp.style}
               >
-                {[
-                  { key: "professional", label: t.about.expProfessional },
-                  { key: "organizational", label: t.about.expOrganizational }
-                ].map((grp) => {
-                  const items = experience.filter((e) => e.category === grp.key);
-                  if (items.length === 0) return null;
-                  return (
-                    <div key={grp.key}>
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-ink-500 mb-4 flex items-center gap-2">
-                        <FiBriefcase size={12} /> {grp.label}
-                      </p>
-                      <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
-                        {items.map((e, i) => (
-                          <div key={i} className="timeline-item py-1">
-                            <p className="font-mono text-[10px] uppercase tracking-widest text-accent-500 mb-1">
-                              {e.period}
-                            </p>
-                            <p className="font-medium text-ink-100">{e.role}</p>
-                            <p className="text-sm text-ink-500 mb-1">{e.company}</p>
-                            <p className="text-xs text-ink-400 leading-relaxed">{e.description}</p>
-                          </div>
-                        ))}
-                      </div>
+                <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Experience category">
+                  {experienceTabs.map((tab) => {
+                    const TabIcon = tab.icon;
+                    const active = experienceTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setExperienceTab(tab.id)}
+                        className={`group inline-flex items-center gap-2 px-3.5 py-2 rounded-full border font-mono text-[10px] sm:text-xs uppercase tracking-widest transition-all duration-300 cursor-pointer ${active
+                          ? "border-accent-500/70 bg-accent-500/10 text-accent-400 shadow-[0_0_20px_-6px_rgba(168,85,247,0.5)]"
+                          : "border-ink-800 text-ink-400 hover:border-accent-500/40 hover:text-ink-200"
+                          }`}
+                      >
+                        <TabIcon size={12} />
+                        <span>{tab.label}</span>
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] leading-none ${active
+                            ? "bg-accent-500/20 text-accent-300"
+                            : "bg-ink-800/80 text-ink-400 group-hover:text-ink-200"
+                            }`}
+                        >
+                          {tab.count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div>
+                  <h3 className="sr-only">
+                    {experienceTab === "credentials"
+                      ? t.about.expCredentials
+                      : experienceTab === "organizational"
+                        ? t.about.expOrganizational
+                        : t.about.expProfessional}
+                  </h3>
+                  {experienceTab === "credentials" ? (
+                    <div key="credentials" className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
+                      {certifications.map((cert) => (
+                        <div key={`${cert.title}-${cert.period}`} className="timeline-item py-1">
+                          <p className="font-mono text-[10px] uppercase tracking-widest text-accent-400 mb-1">
+                            {cert.period}
+                          </p>
+                          <h4 className="font-medium text-ink-100">
+                            {cert.url ? (
+                              <a
+                                href={cert.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="hover:text-accent-400 transition-colors"
+                              >
+                                <span>{cert.title}</span>
+                                <FiArrowUpRight size={13} className="inline-block ml-1 -translate-y-0.5 shrink-0" />
+                              </a>
+                            ) : (
+                              cert.title
+                            )}
+                          </h4>
+                          <p className="text-sm text-ink-400 mb-1">{cert.issuer}</p>
+                          <p className="text-xs text-ink-300 leading-relaxed">{cert.description}</p>
+                        </div>
+                      ))}
                     </div>
-                  );
-                })}
+                  ) : (
+                    <div key={experienceTab} className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
+                      {visibleExperience.map((e) => (
+                        <div key={`${e.role}-${e.company}`} className="timeline-item py-1">
+                          <p className="font-mono text-[10px] uppercase tracking-widest text-accent-400 mb-1">
+                            {e.period}
+                          </p>
+                          <h4 className="font-medium text-ink-100">
+                            {e.url ? (
+                              <a
+                                href={e.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="hover:text-accent-400 transition-colors"
+                              >
+                                <span>{e.role}</span>
+                                <FiArrowUpRight size={13} className="inline-block ml-1 -translate-y-0.5 shrink-0" />
+                              </a>
+                            ) : (
+                              e.role
+                            )}
+                          </h4>
+                          <p className="text-sm text-ink-400 mb-1">{e.company}</p>
+                          <p className="text-xs text-ink-300 leading-relaxed">{e.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -438,7 +567,7 @@ const App = () => {
           >
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-accent-400 mb-4">
-                <span className="text-ink-500">03</span> — {t.projects.label}
+                <span className="text-ink-400">03</span> / {t.projects.label}
               </p>
               <h2 className="font-display text-4xl md:text-5xl font-bold text-ink-50 leading-tight">
                 {t.projects.titleBefore}
@@ -463,8 +592,10 @@ const App = () => {
             {projectTabs.map((tab) => (
               <button
                 key={tab.id}
+                type="button"
+                aria-pressed={projectTab === tab.id}
                 onClick={() => setProjectTab(tab.id)}
-                className={`group inline-flex w-full md:w-auto items-center justify-center gap-2 px-3.5 md:px-4 py-2 rounded-full border font-mono text-[10px] md:text-xs uppercase tracking-widest transition-all duration-300 ${projectTab === tab.id
+                className={`group inline-flex w-full md:w-auto items-center justify-center gap-2 px-3.5 md:px-4 py-2 rounded-full border font-mono text-[10px] md:text-xs uppercase tracking-widest transition-all duration-300 cursor-pointer ${projectTab === tab.id
                   ? "border-accent-500/70 bg-accent-500/10 text-accent-400 shadow-[0_0_20px_-6px_rgba(168,85,247,0.5)]"
                   : "border-ink-800 text-ink-400 hover:border-accent-500/40 hover:text-ink-200"
                   }`}
@@ -476,7 +607,7 @@ const App = () => {
                 <span
                   className={`px-1.5 py-0.5 rounded text-[10px] leading-none ${projectTab === tab.id
                     ? "bg-accent-500/20 text-accent-300"
-                    : "bg-ink-800/80 text-ink-500 group-hover:text-ink-300"
+                    : "bg-ink-800/80 text-ink-400 group-hover:text-ink-200"
                     }`}
                 >
                   {tab.count}
@@ -512,7 +643,7 @@ const App = () => {
                 className={`font-mono text-xs uppercase tracking-widest text-accent-400 mb-4 ${skillsTitle.cls}`}
                 style={skillsTitle.style}
               >
-                <span className="text-ink-500">04</span> — {t.skills.label}
+                <span className="text-ink-400">04</span> / {t.skills.label}
               </p>
               <h2
                 className={`font-display text-4xl md:text-5xl font-bold text-ink-50 leading-tight ${skillsTitle.cls}`}
@@ -531,7 +662,7 @@ const App = () => {
 
             <div className="lg:col-span-8 space-y-10">
               <div ref={skillsGrid.ref}>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-ink-500 mb-4 flex items-center gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-ink-400 mb-4 flex items-center gap-2">
                   <FiServer size={12} /> {t.skills.tech}
                 </p>
                 <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3">
@@ -556,7 +687,7 @@ const App = () => {
               </div>
 
               <div ref={skillsAI.ref}>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-ink-500 mb-4 flex items-center gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-ink-400 mb-4 flex items-center gap-2">
                   <FiCpu size={12} /> {t.skills.capabilities}
                 </p>
                 <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
@@ -608,7 +739,7 @@ const App = () => {
             style={kontakHeader.style}
           >
             <p className="font-mono text-xs uppercase tracking-widest text-accent-400 mb-4">
-              <span className="text-ink-500">05</span> — {t.contact.label}
+              <span className="text-ink-400">05</span> / {t.contact.label}
             </p>
             <h2 className="font-display text-4xl md:text-5xl font-bold text-ink-50 leading-tight">
               {t.contact.title}
@@ -620,7 +751,7 @@ const App = () => {
 
           <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
             <a
-              href="https://wa.me/6281905554785?text=Halo%20Hamdan%2C%20saya%20tertarik%20dengan%20portfolio%20Tuan."
+              href="https://wa.me/6281905554785?text=Halo%20Hamdan%2C%20saya%20tertarik%20dengan%20portfolio%20Anda."
               target="_blank"
               rel="noreferrer"
               className="group inline-flex items-center gap-2 px-6 py-3 border border-ink-800 bg-ink-900/60 text-ink-100 text-sm font-medium rounded-md hover:border-emerald-500/40 hover:text-emerald-300 transition-all duration-300"
@@ -631,7 +762,7 @@ const App = () => {
               <span>{t.contact.whatsapp}</span>
               <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={14} />
             </a>
-            <span className="font-mono text-[10px] uppercase tracking-widest text-ink-600">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-ink-400">
               {t.contact.or}
             </span>
           </div>
@@ -642,43 +773,45 @@ const App = () => {
             method="POST"
             className={`card p-8 sm:p-10 rounded-lg space-y-6 ${kontakForm.cls}`}
             style={kontakForm.style}
-            autoComplete="off"
           >
             <input type="hidden" name="_subject" value="New portfolio contact" />
-            <input type="text" name="_honey" style={{ display: "none" }} />
+            <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
             <div className="grid sm:grid-cols-2 gap-6">
               <div>
-                <label className="block font-mono text-[10px] uppercase tracking-widest text-ink-500 mb-2">{t.contact.name}</label>
+                <label htmlFor="contact-name" className="block font-mono text-[10px] uppercase tracking-widest text-ink-400 mb-2">{t.contact.name}</label>
                 <input
-                  type="text" name="nama" required placeholder={t.contact.namePlaceholder}
-                  className="w-full bg-transparent border-b border-ink-800 py-2 text-ink-100 placeholder-ink-600 focus:border-accent-500 focus:outline-none transition-colors"
+                  id="contact-name"
+                  type="text" name="nama" required autoComplete="name" placeholder={t.contact.namePlaceholder}
+                  className="w-full bg-transparent border-b border-ink-800 py-2 text-ink-100 placeholder-ink-500 focus:border-accent-500 focus:outline-none transition-colors"
                 />
               </div>
               <div>
-                <label className="block font-mono text-[10px] uppercase tracking-widest text-ink-500 mb-2">{t.contact.email}</label>
+                <label htmlFor="contact-email" className="block font-mono text-[10px] uppercase tracking-widest text-ink-400 mb-2">{t.contact.email}</label>
                 <input
-                  type="email" name="email" required placeholder="you@domain.com"
-                  className="w-full bg-transparent border-b border-ink-800 py-2 text-ink-100 placeholder-ink-600 focus:border-accent-500 focus:outline-none transition-colors"
+                  id="contact-email"
+                  type="email" name="email" required autoComplete="email" placeholder="you@domain.com"
+                  className="w-full bg-transparent border-b border-ink-800 py-2 text-ink-100 placeholder-ink-500 focus:border-accent-500 focus:outline-none transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-widest text-ink-500 mb-2">{t.contact.message}</label>
+              <label htmlFor="contact-message" className="block font-mono text-[10px] uppercase tracking-widest text-ink-400 mb-2">{t.contact.message}</label>
               <textarea
+                id="contact-message"
                 name="pesan" rows={4} required placeholder={t.contact.messagePlaceholder}
-                className="w-full bg-transparent border-b border-ink-800 py-2 text-ink-100 placeholder-ink-600 focus:border-accent-500 focus:outline-none transition-colors resize-none"
+                className="w-full bg-transparent border-b border-ink-800 py-2 text-ink-100 placeholder-ink-500 focus:border-accent-500 focus:outline-none transition-colors resize-none"
               ></textarea>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-ink-600">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-ink-400">
                 {t.contact.reply}
               </p>
               <button
                 type="submit"
-                className="group inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-ink-50 text-ink-950 text-sm font-medium rounded-md hover:bg-accent-400 transition-all duration-300"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-ink-50 text-ink-950 text-sm font-medium rounded-md hover:bg-accent-400 transition-all duration-300 cursor-pointer"
               >
                 <span>{t.contact.send}</span>
                 <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={14} />
@@ -690,6 +823,7 @@ const App = () => {
 
       {/* Scroll to Top Button */}
       <button
+        type="button"
         onClick={scrollToTop}
         className={`scroll-top-btn ${showScrollTop ? "visible" : ""}`}
         aria-label="Scroll to top"
@@ -699,6 +833,7 @@ const App = () => {
 
       {/* Lightbox Screenshot Modal */}
       <ProjectModal
+        key={activeModalProject?.id ?? "closed"}
         project={activeModalProject}
         onClose={() => setActiveModalProject(null)}
         t={t}

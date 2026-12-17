@@ -1,28 +1,37 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FiX, FiChevronLeft, FiChevronRight, FiGithub, FiCheckCircle, FiExternalLink } from "react-icons/fi";
+
+const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const ProjectModal = ({ project, onClose, initialIndex = 0, t }) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
 
   // Fallback ke project.gambar jika galeri kosong
   const images = project?.galeri && project.galeri.length > 0 ? project.galeri : [project?.gambar];
 
-  const activeIndex = Math.min(initialIndex, Math.max(images.length - 1, 0));
-  const displayedIndex = project ? currentIndex : activeIndex;
+  const maxIndex = Math.max(images.length - 1, 0);
+  const displayedIndex = Math.min(Math.max(currentIndex, 0), maxIndex);
 
-  // Lock body scroll saat modal terbuka
+  // Lock body scroll & restore focus saat modal dibuka/ditutup
   useEffect(() => {
-    if (project) {
-      document.body.style.overflow = "hidden";
-    }
+    if (!project) return;
+    const previousFocus = document.activeElement;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
+      if (previousFocus && typeof previousFocus.focus === "function") {
+        previousFocus.focus();
+      }
     };
   }, [project]);
 
-  // Keyboard navigation & escape listener
+  // Keyboard navigation, focus trap & escape listener
   useEffect(() => {
     if (!project) return;
 
@@ -30,9 +39,21 @@ const ProjectModal = ({ project, onClose, initialIndex = 0, t }) => {
       if (e.key === "Escape") {
         onClose();
       } else if (e.key === "ArrowLeft") {
-        setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+        setCurrentIndex((prev) => (prev <= 0 ? images.length - 1 : prev - 1));
       } else if (e.key === "ArrowRight") {
-        setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+        setCurrentIndex((prev) => (prev >= images.length - 1 ? 0 : prev + 1));
+      } else if (e.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(dialogRef.current.querySelectorAll(FOCUSABLE_SELECTOR));
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -85,6 +106,7 @@ const ProjectModal = ({ project, onClose, initialIndex = 0, t }) => {
       aria-labelledby="modal-title"
     >
       <div
+        ref={dialogRef}
         className="relative w-full max-w-[calc(100vw-1rem)] sm:max-w-7xl bg-ink-900 border border-ink-800 rounded-xl overflow-hidden shadow-2xl flex flex-col max-h-[95vh] sm:max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -121,8 +143,10 @@ const ProjectModal = ({ project, onClose, initialIndex = 0, t }) => {
               </a>
             )}
             <button
+              ref={closeButtonRef}
+              type="button"
               onClick={onClose}
-              className="p-1.5 sm:p-2 text-ink-400 hover:text-ink-50 hover:bg-ink-800 rounded-lg transition-colors"
+              className="p-1.5 sm:p-2 text-ink-400 hover:text-ink-50 hover:bg-ink-800 rounded-lg transition-colors cursor-pointer"
               aria-label={t.modal.close}
             >
               <FiX size={20} />
@@ -133,10 +157,10 @@ const ProjectModal = ({ project, onClose, initialIndex = 0, t }) => {
         {/* Modal Main Body: 2-column layout (gallery left, info right) */}
         <div className="flex-1 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row min-h-0">
           {/* LEFT: Gallery Column */}
-          <div className="w-full lg:w-[66%] lg:border-r border-ink-800 flex flex-col min-h-0 lg:overflow-y-auto p-3 sm:p-6 space-y-3 sm:space-y-4">
+          <div className="w-full lg:w-[66%] lg:border-r border-ink-800 flex flex-col min-h-0 lg:overflow-hidden p-3 sm:p-6 gap-3 sm:gap-4">
             {/* Main Image Lightbox Viewer dengan Touch Swipe Gesture */}
             <div
-              className="relative aspect-[4/3] lg:aspect-auto w-full bg-ink-950 rounded-lg border border-ink-800 overflow-hidden flex items-center justify-center group touch-pan-y shrink-0 lg:h-full"
+              className="relative aspect-[4/3] lg:aspect-auto w-full bg-ink-950 rounded-lg border border-ink-800 overflow-hidden flex items-center justify-center group touch-pan-y shrink-0 lg:shrink lg:flex-1 lg:min-h-0"
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
@@ -151,15 +175,17 @@ const ProjectModal = ({ project, onClose, initialIndex = 0, t }) => {
             {images.length > 1 && (
               <>
                 <button
+                  type="button"
                   onClick={handlePrev}
-                  className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 p-2 sm:p-2.5 rounded-full bg-ink-950/80 border border-ink-700 text-ink-100 hover:text-accent-400 hover:border-accent-500/50 transition-all opacity-80 hover:opacity-100 backdrop-blur-sm"
+                  className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 p-2 sm:p-2.5 rounded-full bg-ink-950/80 border border-ink-700 text-ink-100 hover:text-accent-400 hover:border-accent-500/50 transition-all opacity-80 hover:opacity-100 backdrop-blur-sm cursor-pointer"
                   aria-label={t.modal.previous}
                 >
                   <FiChevronLeft size={20} />
                 </button>
                 <button
+                  type="button"
                   onClick={handleNext}
-                  className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 p-2 sm:p-2.5 rounded-full bg-ink-950/80 border border-ink-700 text-ink-100 hover:text-accent-400 hover:border-accent-500/50 transition-all opacity-80 hover:opacity-100 backdrop-blur-sm"
+                  className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 p-2 sm:p-2.5 rounded-full bg-ink-950/80 border border-ink-700 text-ink-100 hover:text-accent-400 hover:border-accent-500/50 transition-all opacity-80 hover:opacity-100 backdrop-blur-sm cursor-pointer"
                   aria-label={t.modal.next}
                 >
                   <FiChevronRight size={20} />
@@ -175,13 +201,16 @@ const ProjectModal = ({ project, onClose, initialIndex = 0, t }) => {
 
           {/* Thumbnails Row (if multiple images) */}
           {images.length > 1 && (
-            <div className="flex items-center gap-2.5 overflow-x-auto pb-1.5 scrollbar-thin">
+            <div className="shrink-0 flex items-center gap-2.5 overflow-x-auto pb-1.5 scrollbar-thin">
               {images.map((imgUrl, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => setCurrentIndex(idx)}
-                  className={`relative shrink-0 w-12 h-9 sm:w-14 sm:h-10 rounded-md overflow-hidden border-2 transition-all ${
-                    idx === currentIndex
+                  aria-label={`${project.nama} screenshot ${idx + 1}`}
+                  aria-current={idx === displayedIndex ? "true" : undefined}
+                  className={`relative shrink-0 w-12 h-9 sm:w-14 sm:h-10 rounded-md overflow-hidden border-2 transition-all cursor-pointer ${
+                    idx === displayedIndex
                       ? "border-accent-400 scale-105 shadow-md shadow-accent-500/20 opacity-100"
                       : "border-ink-800 opacity-50 hover:opacity-100 hover:border-ink-600"
                   }`}

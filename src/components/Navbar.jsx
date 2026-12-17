@@ -112,7 +112,7 @@ const Navbar = () => {
                     : "text-ink-400 hover:text-ink-50"
                     }`}
                 >
-                  <span className="text-ink-600 mr-1.5">{s.num}</span>
+                  <span className="text-ink-400 mr-1.5">{s.num}</span>
                   {t.nav[s.key]}
                   <span
                     className={`absolute left-4 right-4 -bottom-0.5 h-px transition-all duration-300 ${active === s.id
@@ -124,9 +124,9 @@ const Navbar = () => {
               ))}
             </nav>
 
-            <div className="hidden md:inline-flex items-center gap-1 mr-2 p-0.5 border border-ink-800 rounded-md font-mono text-[10px] uppercase tracking-wider" aria-label="Select language">
+            <div className="hidden md:inline-flex items-center gap-1 mr-2 p-0.5 border border-ink-800 rounded-md font-mono text-[11px] uppercase tracking-wider" role="group" aria-label="Select language">
               {["en", "id"].map((code) => (
-                <button key={code} type="button" onClick={() => setLanguage(code)} className={`px-1.5 py-1 rounded transition-colors ${language === code ? "bg-accent-500/15 text-accent-400" : "text-ink-500 hover:text-ink-200"}`} aria-pressed={language === code}>
+                <button key={code} type="button" onClick={() => setLanguage(code)} className={`min-w-[28px] min-h-[26px] px-2 py-1 rounded transition-colors cursor-pointer ${language === code ? "bg-accent-500/15 text-accent-400" : "text-ink-400 hover:text-ink-200"}`} aria-pressed={language === code}>
                   {code.toUpperCase()}
                 </button>
               ))}
@@ -142,9 +142,11 @@ const Navbar = () => {
             </a>
 
             <button
+              type="button"
               onClick={toggleMenu}
-              className="md:hidden p-2 text-ink-100 hover:text-accent-400 transition-colors"
+              className="md:hidden p-2 text-ink-100 hover:text-accent-400 transition-colors cursor-pointer"
               aria-label="Toggle menu"
+              aria-expanded={open}
             >
               {open && !closing ? (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
@@ -170,17 +172,17 @@ const Navbar = () => {
                 className="group flex items-baseline gap-4 py-4 border-b border-ink-800 text-ink-100"
                 style={{ animationDelay: `${i * 50}ms` }}
               >
-                <span className="font-mono text-xs text-ink-500">{s.num}</span>
+                <span className="font-mono text-xs text-ink-400">{s.num}</span>
                 <span className="text-2xl font-display font-semibold group-hover:text-accent-400 transition-colors">
                   {t.nav[s.key]}
                 </span>
               </a>
             ))}
           </nav>
-          <div className="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-500">
+          <div className="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-400">
             <span>{t.nav.language}</span>
             {["en", "id"].map((code) => (
-              <button key={code} type="button" onClick={() => setLanguage(code)} className={`px-2.5 py-1.5 rounded border transition-colors ${language === code ? "border-accent-500/60 bg-accent-500/10 text-accent-400" : "border-ink-800 text-ink-400"}`} aria-pressed={language === code}>
+              <button key={code} type="button" onClick={() => setLanguage(code)} className={`min-w-[36px] min-h-[32px] px-2.5 py-1.5 rounded border transition-colors cursor-pointer ${language === code ? "border-accent-500/60 bg-accent-500/10 text-accent-400" : "border-ink-800 text-ink-400"}`} aria-pressed={language === code}>
                 {code.toUpperCase()}
               </button>
             ))}
