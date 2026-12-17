@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useScrollReveal } from "./hooks/useScrollReveal.js";
 
-import { FiArrowDown, FiArrowUpRight, FiArrowUp, FiGithub, FiZap, FiCpu, FiServer, FiBox, FiMaximize2, FiImage, FiCode, FiExternalLink, FiBriefcase, FiUsers, FiBookOpen, FiAward } from "react-icons/fi";
+import { FiArrowDown, FiArrowUpRight, FiArrowUp, FiGithub, FiZap, FiCpu, FiServer, FiBox, FiMaximize2, FiImage, FiCode, FiExternalLink, FiBriefcase, FiUsers, FiBookOpen, FiAward, FiFileText, FiStar } from "react-icons/fi";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiPython, SiJavascript, SiExpress, SiSqlite, SiGithub, SiFastapi, SiQdrant } from "react-icons/si";
 import { projects, stack, aiSkills, experience, education, certifications } from "./data";
 import ProjectModal from "./components/ProjectModal.jsx";
@@ -243,14 +243,17 @@ const App = () => {
   const [experienceTab, setExperienceTab] = useState("professional");
 
   const professionalExperience = experience.filter((e) => e.category === "professional");
+  const techExperience = professionalExperience.filter((e) => e.track === "tech");
+  const opsExperience = professionalExperience.filter((e) => e.track === "operations");
   const organizationalExperience = experience.filter((e) => e.category === "organizational");
+  const publications = certifications.filter((c) => c.type === "publication");
+  const techCertifications = certifications.filter((c) => c.type === "certification");
+  const awards = certifications.filter((c) => c.type === "award");
   const experienceTabs = [
     { id: "professional", label: t.about.expProfessional, count: professionalExperience.length, icon: FiBriefcase },
     { id: "organizational", label: t.about.expOrganizational, count: organizationalExperience.length, icon: FiUsers },
     { id: "credentials", label: t.about.expCredentials, count: certifications.length, icon: FiAward },
   ];
-  const visibleExperience =
-    experienceTab === "organizational" ? organizationalExperience : professionalExperience;
 
   const sortByDemo = (projectList) =>
     [...projectList].sort((a, b) => {
@@ -484,67 +487,236 @@ const App = () => {
                   })}
                 </div>
 
-                <div>
-                  <h3 className="sr-only">
-                    {experienceTab === "credentials"
-                      ? t.about.expCredentials
-                      : experienceTab === "organizational"
-                        ? t.about.expOrganizational
-                        : t.about.expProfessional}
-                  </h3>
-                  {experienceTab === "credentials" ? (
-                    <div key="credentials" className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
-                      {certifications.map((cert) => (
-                        <div key={`${cert.title}-${cert.period}`} className="timeline-item py-1">
-                          <p className="font-mono text-[10px] uppercase tracking-widest text-accent-400 mb-1">
-                            {cert.period}
-                          </p>
-                          <h4 className="font-medium text-ink-100">
-                            {cert.url ? (
-                              <a
-                                href={cert.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="hover:text-accent-400 transition-colors"
-                              >
-                                <span>{cert.title}</span>
-                                <FiArrowUpRight size={13} className="inline-block ml-1 -translate-y-0.5 shrink-0" />
-                              </a>
-                            ) : (
-                              cert.title
-                            )}
-                          </h4>
-                          <p className="text-sm text-ink-400 mb-1">{cert.issuer}</p>
-                          <p className="text-xs text-ink-300 leading-relaxed">{cert.description}</p>
-                        </div>
-                      ))}
+                <div className="pt-1">
+                  {experienceTab === "professional" && (
+                    <div key="professional" className="space-y-8">
+                      {[
+                        { id: "tech", label: t.about.groupTech, items: techExperience, icon: FiCode },
+                        { id: "ops", label: t.about.groupOps, items: opsExperience, icon: FiBriefcase },
+                      ].map((group) => {
+                        const GroupIcon = group.icon;
+                        return (
+                          <div key={group.id} className="space-y-4">
+                            <div className="flex items-center gap-3">
+                              <h3 className="font-mono text-[10px] uppercase tracking-widest text-ink-400 inline-flex items-center gap-1.5 shrink-0">
+                                <GroupIcon size={12} className="text-accent-400" />
+                                <span>{group.label}</span>
+                              </h3>
+                              <span className="h-px flex-1 bg-ink-800/80" aria-hidden="true" />
+                              <span className="font-mono text-[10px] text-ink-400 tabular-nums">
+                                {String(group.items.length).padStart(2, "0")}
+                              </span>
+                            </div>
+
+                            <ol className="relative border-l-2 border-ink-800 pl-5 sm:pl-6 space-y-5">
+                              {group.items.map((e) => (
+                                <li key={`${e.role}-${e.company}`} className="group relative">
+                                  <span
+                                    aria-hidden="true"
+                                    className={`absolute -left-[25px] sm:-left-[29px] top-1.5 w-2 h-2 rounded-full ring-4 ring-ink-950 transition-colors ${e.current
+                                      ? "bg-accent-400"
+                                      : "bg-ink-600 group-hover:bg-accent-400"
+                                      }`}
+                                  />
+                                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+                                    <div className="flex flex-wrap items-center gap-2 min-w-0">
+                                      <h4 className="text-sm sm:text-[15px] font-semibold text-ink-100 leading-snug">
+                                        {e.role}
+                                      </h4>
+                                      {e.badge && (
+                                        <span className="px-1.5 py-0.5 rounded border border-ink-800 bg-ink-900/70 font-mono text-[9px] uppercase tracking-wider text-ink-400">
+                                          {e.badge}
+                                        </span>
+                                      )}
+                                    </div>
+                                    <p className="font-mono text-[11px] uppercase tracking-wider text-accent-400 tabular-nums shrink-0">
+                                      {e.period}
+                                    </p>
+                                  </div>
+                                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 mt-0.5">
+                                    <p className="text-xs sm:text-sm text-ink-400">{e.company}</p>
+                                    {e.url && (
+                                      <a
+                                        href={e.url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-ink-800 bg-ink-900/40 font-mono text-[10px] uppercase tracking-wider text-ink-300 hover:border-accent-500/50 hover:text-accent-400 transition-colors"
+                                      >
+                                        <span>{t.about.viewProof}</span>
+                                        <FiArrowUpRight size={11} className="shrink-0" />
+                                      </a>
+                                    )}
+                                  </div>
+                                  <p className="text-xs sm:text-[13px] text-ink-300 leading-relaxed mt-2 max-w-2xl">
+                                    {e.description}
+                                  </p>
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        );
+                      })}
                     </div>
-                  ) : (
-                    <div key={experienceTab} className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
-                      {visibleExperience.map((e) => (
-                        <div key={`${e.role}-${e.company}`} className="timeline-item py-1">
-                          <p className="font-mono text-[10px] uppercase tracking-widest text-accent-400 mb-1">
-                            {e.period}
-                          </p>
-                          <h4 className="font-medium text-ink-100">
-                            {e.url ? (
-                              <a
-                                href={e.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="hover:text-accent-400 transition-colors"
-                              >
-                                <span>{e.role}</span>
-                                <FiArrowUpRight size={13} className="inline-block ml-1 -translate-y-0.5 shrink-0" />
-                              </a>
-                            ) : (
-                              e.role
-                            )}
-                          </h4>
-                          <p className="text-sm text-ink-400 mb-1">{e.company}</p>
-                          <p className="text-xs text-ink-300 leading-relaxed">{e.description}</p>
+                  )}
+
+                  {experienceTab === "organizational" && (
+                    <div key="organizational" className="space-y-4">
+                      <div className="flex items-center gap-3">
+                        <h3 className="font-mono text-[10px] uppercase tracking-widest text-ink-400 inline-flex items-center gap-1.5 shrink-0">
+                          <FiUsers size={12} className="text-accent-400" />
+                          <span>{t.about.groupOrg}</span>
+                        </h3>
+                        <span className="h-px flex-1 bg-ink-800/80" aria-hidden="true" />
+                        <span className="font-mono text-[10px] text-ink-400 tabular-nums">
+                          {String(organizationalExperience.length).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      <ol className="relative border-l-2 border-ink-800 pl-5 sm:pl-6 space-y-5">
+                        {organizationalExperience.map((e) => (
+                          <li key={`${e.role}-${e.company}`} className="group relative">
+                            <span
+                              aria-hidden="true"
+                              className="absolute -left-[25px] sm:-left-[29px] top-1.5 w-2 h-2 rounded-full bg-ink-600 ring-4 ring-ink-950 group-hover:bg-accent-400 transition-colors"
+                            />
+                            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+                              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                                <h4 className="text-sm sm:text-[15px] font-semibold text-ink-100 leading-snug">
+                                  {e.role}
+                                </h4>
+                                {e.badge && (
+                                  <span className="px-1.5 py-0.5 rounded border border-ink-800 bg-ink-900/70 font-mono text-[9px] uppercase tracking-wider text-ink-400">
+                                    {e.badge}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="font-mono text-[11px] uppercase tracking-wider text-accent-400 tabular-nums shrink-0">
+                                {e.period}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 mt-0.5">
+                              <p className="text-xs sm:text-sm text-ink-400">{e.company}</p>
+                              {e.url && (
+                                <a
+                                  href={e.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-ink-800 bg-ink-900/40 font-mono text-[10px] uppercase tracking-wider text-ink-300 hover:border-accent-500/50 hover:text-accent-400 transition-colors"
+                                >
+                                  <span>{t.about.viewProof}</span>
+                                  <FiArrowUpRight size={11} className="shrink-0" />
+                                </a>
+                              )}
+                            </div>
+                            <p className="text-xs sm:text-[13px] text-ink-300 leading-relaxed mt-2 max-w-2xl">
+                              {e.description}
+                            </p>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+
+                  {experienceTab === "credentials" && (
+                    <div key="credentials" className="space-y-7">
+                      {publications.length > 0 && (
+                        <div className="space-y-3">
+                          <div className="flex items-center gap-3">
+                            <h3 className="font-mono text-[10px] uppercase tracking-widest text-ink-400 inline-flex items-center gap-1.5 shrink-0">
+                              <FiFileText size={12} className="text-accent-400" />
+                              <span>{t.about.groupPub}</span>
+                            </h3>
+                            <span className="h-px flex-1 bg-ink-800/80" aria-hidden="true" />
+                            <span className="font-mono text-[10px] text-ink-400 tabular-nums">
+                              {String(publications.length).padStart(2, "0")}
+                            </span>
+                          </div>
+                          {publications.map((cert) => (
+                            <div
+                              key={`${cert.title}-${cert.period}`}
+                              className="rounded-lg border border-accent-500/35 bg-accent-500/[0.05] px-4 py-3.5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3"
+                            >
+                              <div className="min-w-0">
+                                <h4 className="text-sm sm:text-[15px] font-semibold text-ink-50 leading-snug">
+                                  {cert.title}
+                                </h4>
+                                <p className="text-xs sm:text-sm text-ink-400 mt-0.5">{cert.issuer}</p>
+                                <p className="text-xs text-ink-300 leading-relaxed mt-1.5 max-w-xl">
+                                  {cert.description}
+                                </p>
+                              </div>
+                              <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                                <span className="font-mono text-[11px] uppercase tracking-wider text-accent-400 tabular-nums">
+                                  {cert.period}
+                                </span>
+                                {cert.url && (
+                                  <a
+                                    href={cert.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-accent-500/40 bg-accent-500/10 font-mono text-[10px] uppercase tracking-wider text-accent-300 hover:bg-accent-500/20 transition-colors"
+                                  >
+                                    <span>{t.about.readPaper}</span>
+                                    <FiArrowUpRight size={11} className="shrink-0" />
+                                  </a>
+                                )}
+                              </div>
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      )}
+
+                      {[
+                        { id: "cert", label: t.about.groupCert, items: techCertifications, icon: FiAward },
+                        { id: "award", label: t.about.groupAward, items: awards, icon: FiStar },
+                      ].map((group) => {
+                        const GroupIcon = group.icon;
+                        return (
+                          <div key={group.id} className="space-y-3">
+                            <div className="flex items-center gap-3">
+                              <h3 className="font-mono text-[10px] uppercase tracking-widest text-ink-400 inline-flex items-center gap-1.5 shrink-0">
+                                <GroupIcon size={12} className="text-accent-400" />
+                                <span>{group.label}</span>
+                              </h3>
+                              <span className="h-px flex-1 bg-ink-800/80" aria-hidden="true" />
+                              <span className="font-mono text-[10px] text-ink-400 tabular-nums">
+                                {String(group.items.length).padStart(2, "0")}
+                              </span>
+                            </div>
+                            <ul className="divide-y divide-ink-800/70 border-y border-ink-800/70">
+                              {group.items.map((cert) => (
+                                <li
+                                  key={`${cert.title}-${cert.period}`}
+                                  className="py-3 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4"
+                                >
+                                  <div className="min-w-0">
+                                    <h4 className="text-sm font-medium text-ink-100 leading-snug">
+                                      {cert.title}
+                                    </h4>
+                                    <p className="text-xs text-ink-400 mt-0.5">{cert.issuer}</p>
+                                  </div>
+                                  <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shrink-0">
+                                    <span className="font-mono text-[11px] uppercase tracking-wider text-ink-300 tabular-nums">
+                                      {cert.period}
+                                    </span>
+                                    {cert.url && (
+                                      <a
+                                        href={cert.url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-ink-800 bg-ink-900/40 font-mono text-[10px] uppercase tracking-wider text-ink-300 hover:border-accent-500/50 hover:text-accent-400 transition-colors"
+                                      >
+                                        <span>{t.about.viewCert}</span>
+                                        <FiArrowUpRight size={11} className="shrink-0" />
+                                      </a>
+                                    )}
+                                  </div>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </div>

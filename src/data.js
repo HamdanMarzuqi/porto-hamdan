@@ -497,6 +497,7 @@ const DRIVE_LINKS = {
 
 export const certifications = [
   {
+    type: "publication",
     title: "Sinta 3 Indexed Journal Publication",
     issuer: "JPTI (Jurnal Pendidikan dan Teknologi Indonesia)",
     period: "Dec 2025",
@@ -504,13 +505,7 @@ export const certifications = [
     url: "https://jpti.journals.id/index.php/jpti/article/view/1212"
   },
   {
-    title: "AI Productivity & AI API Integration for Developers",
-    issuer: "Hacktiv8 (Online)",
-    period: "Jan - Feb 2026",
-    description: "Training on AI productivity, developer AI API integration, and workflow automation.",
-    url: DRIVE_LINKS.certifications
-  },
-  {
+    type: "certification",
     title: "IDCamp x Dicoding Live #5: AI Web Dev",
     issuer: "Dicoding (Online)",
     period: "Feb 2026",
@@ -518,6 +513,15 @@ export const certifications = [
     url: DRIVE_LINKS.certifications
   },
   {
+    type: "certification",
+    title: "AI Productivity & AI API Integration for Developers",
+    issuer: "Hacktiv8 (Online)",
+    period: "Jan - Feb 2026",
+    description: "Training on AI productivity, developer AI API integration, and workflow automation.",
+    url: DRIVE_LINKS.certifications
+  },
+  {
+    type: "certification",
     title: "AI Mastery: From Search Algorithms to Advanced Strategies",
     issuer: "Udemy (Online)",
     period: "Jan 2025",
@@ -525,6 +529,7 @@ export const certifications = [
     url: DRIVE_LINKS.certifications
   },
   {
+    type: "award",
     title: "Gold Medal: Youth Choir & Folksong",
     issuer: "Nusantara Interkultur Choir Folk Festival (NICFF), IKN",
     period: "Sep 2025",
@@ -532,6 +537,7 @@ export const certifications = [
     url: DRIVE_LINKS.certifications
   },
   {
+    type: "award",
     title: "Golden Diploma Level II: Mixed Choirs",
     issuer: "Vietnam International Choir Competition (VICC), Vietnam",
     period: "Apr 2023",
@@ -543,6 +549,9 @@ export const certifications = [
 export const experience = [
   {
     category: "professional",
+    track: "tech",
+    badge: "Freelance",
+    current: true,
     role: "Independent AI & Web Engineer",
     company: "Freelance & Production Systems",
     period: "2025 - Present",
@@ -550,6 +559,19 @@ export const experience = [
   },
   {
     category: "professional",
+    track: "tech",
+    badge: "Internship",
+    role: "Web Developer Intern",
+    company: "RS Muhammadiyah Lamongan",
+    period: "Mar - Jul 2024",
+    description: "Built a Forward Chaining web expert system (PHP, MySQL, Bootstrap 5) for early heart disease detection with 90.9% validity across 22 medical records, published in Sinta 3 journal JPTI.",
+    url: DRIVE_LINKS.work
+  },
+  {
+    category: "professional",
+    track: "operations",
+    badge: "Freelance",
+    current: true,
     role: "Freelance Event Operations",
     company: "Youwish Wedding Organizer",
     period: "Jan 2024 - Present",
@@ -558,6 +580,9 @@ export const experience = [
   },
   {
     category: "professional",
+    track: "operations",
+    badge: "Business",
+    current: true,
     role: "Franchise Owner & Operator",
     company: "Malika Kebab & Burger",
     period: "Feb 2021 - Present",
@@ -565,15 +590,8 @@ export const experience = [
     url: DRIVE_LINKS.work
   },
   {
-    category: "professional",
-    role: "Web Developer Intern",
-    company: "RS Muhammadiyah Lamongan",
-    period: "Mar - Jul 2024",
-    description: "Built a Forward Chaining web expert system (PHP, MySQL, Bootstrap 5) for early heart disease detection with 90.9% validity across 22 medical records, published in Sinta 3 journal JPTI.",
-    url: DRIVE_LINKS.work
-  },
-  {
     category: "organizational",
+    badge: "Staff",
     role: "Training & Development Staff",
     company: "Melody of Aisyiyah Voice (UNISA Choir)",
     period: "Aug 2023 - Jan 2025",
@@ -582,6 +600,7 @@ export const experience = [
   },
   {
     category: "organizational",
+    badge: "Staff",
     role: "Sports & Events Staff (ASBO Division)",
     company: "ITECH Student Association",
     period: "Jun 2023 - Jan 2024",
@@ -590,6 +609,7 @@ export const experience = [
   },
   {
     category: "organizational",
+    badge: "Lead · 4",
     role: "Head of Events Division",
     company: "MATAF IT Program (ITECH Student Association)",
     period: "Sep 2022",
@@ -598,6 +618,7 @@ export const experience = [
   },
   {
     category: "organizational",
+    badge: "Lead · 14",
     role: "Chief Executive",
     company: "Greenfoot Educational Game Workshop (ITECH)",
     period: "Jun 2022",
