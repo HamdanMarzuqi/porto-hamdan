@@ -310,7 +310,7 @@ const App = () => {
               </div>
               <div className="mt-12 grid grid-cols-3 gap-6 max-w-md">
                 {[
-                  { num: "12+", label: t.hero.projectsFinished },
+                  { num: `${projects.length}+`, label: t.hero.projectsFinished },
                   { num: "5+", label: t.hero.providers },
                   { num: "90.9%", label: t.hero.thesis }
                 ].map((s) => (
@@ -336,7 +336,7 @@ const App = () => {
                   />
                 </div>
                 <div className="absolute -bottom-3 -right-3 px-3 py-1.5 bg-ink-950 border border-accent-500/40 rounded-md font-mono text-[10px] uppercase tracking-widest text-accent-400 glow-accent">
-                  <span className="text-emerald-400">●</span> 24/7
+                  <span className="text-emerald-400">●</span> {t.hero.availability}
                 </div>
               </div>
             </div>
